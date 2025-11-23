@@ -1,0 +1,277 @@
+/* Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif; /* Modern sans-serif font */
+    color: #333;
+    line-height: 1.6;
+    background-color: #f7f7f7;
+    /* Removed dir: rtl here as header will be LTR, individual sections can be RTL if needed */
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- HEADER / NAVIGATION --- */
+header {
+    background-color: #D0F0C0; /* Soft green, matching the image */
+    padding: 15px 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between; /* Pushes logo to left, nav links to right */
+    align-items: center;
+    flex-wrap: wrap; /* Allows items to wrap on smaller screens */
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    margin-right: 20px; /* Spacing from nav links if they wrap */
+}
+
+.logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 15px; /* Spacing between logo image and text */
+    object-fit: cover;
+}
+
+.site-title-tagline {
+    text-align: left; /* Ensures text is left-aligned */
+}
+
+.site-title-tagline h1 {
+    font-family: 'Playfair Display', serif; /* Elegant serif font for title */
+    font-size: 1.8em;
+    color: #2e7d32; /* Darker green */
+    margin-bottom: 2px;
+    white-space: nowrap; /* Prevents title from wrapping */
+}
+
+.site-title-tagline .tagline {
+    font-size: 0.9em;
+    color: #555;
+    white-space: nowrap; /* Prevents tagline from wrapping */
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px; /* Spacing between nav items */
+    flex-wrap: wrap;
+    justify-content: flex-end; /* Aligns links to the right if they wrap */
+}
+
+.nav-links a, .nav-links span {
+    text-decoration: none;
+    color: #555;
+    font-weight: 600;
+    font-size: 1em;
+    transition: color 0.3s ease;
+    white-space: nowrap;
+}
+
+.nav-links a:hover {
+    color: #2e7d32; /* Darker green on hover */
+}
+
+.nav-links .phone {
+    font-weight: bold;
+    color: #8bc34a; /* A noticeable green for phone number */
+}
+
+/* --- HERO IMAGE --- */
+.hero-image {
+    width: 100%;
+    overflow: hidden;
+    max-height: 600px; /* Adjusted height for the main image */
+    margin-bottom: 30px; /* Spacing below the hero image */
+}
+
+.restaurant-interior {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center; /* Ensures the most important part of the image is visible */
+}
+
+/* --- INFO FOOTER (Testimonials, Hours, Address) --- */
+.info-footer {
+    display: flex;
+    flex-wrap: wrap; /* Allows items to wrap on smaller screens */
+    justify-content: space-between;
+    gap: 30px; /* Spacing between info boxes */
+    padding: 40px 0;
+    border-top: 1px solid #e0e0e0;
+    border-bottom: 1px solid #e0e0e0;
+    background-color: #fff;
+    margin-bottom: 30px;
+}
+
+.info-box {
+    flex: 1; /* Allows boxes to grow and shrink */
+    min-width: 280px; /* Minimum width before wrapping */
+    padding: 0 15px;
+    line-height: 1.7;
+}
+
+.info-box:not(:last-child) {
+    border-right: 1px solid #eee; /* Separator between boxes (visual RTL might make this left) */
+}
+
+
+.info-box h3 {
+    font-family: 'Playfair Display', serif;
+    color: #2e7d32;
+    margin-bottom: 15px;
+    font-size: 1.2em;
+}
+
+.info-box p {
+    margin-bottom: 8px;
+    font-size: 0.95em;
+}
+
+.testimonials p {
+    font-style: italic;
+    background-color: #f9f9f9;
+    padding: 12px;
+    border-radius: 5px;
+    margin-bottom: 12px;
+    border-left: 3px solid #8bc34a; /* Accent border for testimonials */
+}
+
+.delivery-note {
+    font-size: 0.8em;
+    color: #777;
+    margin-top: 10px;
+}
+
+/* --- SMALL TILES (Menu, Specials) --- */
+.small-tiles-container {
+    display: flex;
+    justify-content: center; /* Centering the small tiles */
+    gap: 20px;
+    padding: 20px 0 50px;
+}
+
+.tile {
+    /* Base styles for all tiles */
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    color: white;
+    background-color: #333;
+    border-radius: 8px; /* Rounded corners for tiles */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tile:hover {
+    transform: translateY(-5px); /* Lift effect on hover */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.small-tile {
+    width: 200px;
+    height: 200px; /* Square tiles */
+}
+
+.small-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0.8; /* Slightly less opaque image */
+    transition: opacity 0.3s ease;
+}
+
+.small-tile:hover img {
+    opacity: 0.9;
+}
+
+.tile-text {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    text-align: center;
+    padding: 12px;
+    background-color: rgba(0, 0, 0, 0.7);
+    font-size: 1.1em;
+    font-weight: bold;
+    text-transform: uppercase; /* Uppercase for tile text */
+}
+
+/* --- FOOTER --- */
+footer {
+    background-color: #222;
+    color: #f0f0f0;
+    text-align: center;
+    padding: 20px 0;
+    font-size: 0.85em;
+    margin-top: 40px;
+}
+
+/* --- MEDIA QUERIES for Responsiveness --- */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column; /* Stack logo and nav links vertically */
+        align-items: flex-start; /* Align all to the start */
+        gap: 15px;
+    }
+    .nav-links {
+        justify-content: flex-start; /* Align links to the start */
+        gap: 15px;
+        margin-left: 0; /* Remove auto margin on smaller screens */
+        width: 100%;
+    }
+    .logo-section {
+        margin-bottom: 15px;
+    }
+
+    .info-footer {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .info-box {
+        border-right: none !important; /* Remove separators on mobile */
+        border-bottom: 1px solid #eee;
+        padding-bottom: 20px;
+    }
+    .info-box:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+    .small-tiles-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .site-title-tagline h1 {
+        font-size: 1.5em;
+    }
+    .nav-links a, .nav-links span {
+        font-size: 0.9em;
+    }
+    .small-tile {
+        width: 150px;
+        height: 150px;
+    }
+}
